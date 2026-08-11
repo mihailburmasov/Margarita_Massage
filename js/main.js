@@ -1,3 +1,12 @@
+// Hero video: fade in only once it can actually play, so the (matching)
+// poster image is what's visible during the load — no flash of a mismatched frame.
+const heroVideo = document.querySelector(".hero__video");
+if (heroVideo) {
+  const reveal = () => heroVideo.classList.add("is-ready");
+  if (heroVideo.readyState >= 3) reveal();
+  else heroVideo.addEventListener("canplay", reveal, { once: true });
+}
+
 // Nav panel (right-side slide-in menu, all viewport widths)
 const navToggle = document.getElementById("navToggle");
 const navPanel = document.getElementById("navPanel");
