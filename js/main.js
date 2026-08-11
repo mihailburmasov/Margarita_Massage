@@ -7,6 +7,20 @@ if (heroVideo) {
   else heroVideo.addEventListener("canplay", reveal, { once: true });
 }
 
+// Buttons that jump to the booking form and preselect a service (e.g. gift
+// certificates) — scroll happens natively via the href="#booking" anchor.
+const serviceSelect = document.getElementById("service");
+if (serviceSelect) {
+  document.querySelectorAll("[data-select-service]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const value = btn.getAttribute("data-select-service");
+      if ([...serviceSelect.options].some((opt) => opt.value === value)) {
+        serviceSelect.value = value;
+      }
+    });
+  });
+}
+
 // Nav panel (right-side slide-in menu, all viewport widths)
 const navToggle = document.getElementById("navToggle");
 const navPanel = document.getElementById("navPanel");
