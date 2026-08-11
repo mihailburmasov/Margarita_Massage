@@ -669,6 +669,43 @@ body.nav-open { overflow: hidden; }
 .program-card__price strong { font-family: var(--font-heading); font-size: 1.3rem; color: var(--color-text); }
 
 /* ==========================================================================
+   Gift certificates
+   ========================================================================== */
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.certificate-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: center;
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 220ms var(--ease);
+}
+.certificate-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-tight); border-color: var(--color-accent); }
+
+.certificate-card--accent { border-color: var(--color-accent); background: linear-gradient(160deg, var(--color-accent-soft), var(--color-surface)); }
+
+.certificate-card__amount {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-accent-dark);
+}
+
+.certificate-card p {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  flex-grow: 1;
+}
+
+/* ==========================================================================
    Promo banner
    ========================================================================== */
 .promo-banner {
@@ -1049,6 +1086,7 @@ body.nav-open { overflow: hidden; }
 @media (max-width: 1024px) {
   .services-grid { grid-template-columns: repeat(2, 1fr); }
   .programs-grid { grid-template-columns: repeat(2, 1fr); }
+  .certificates-grid { grid-template-columns: repeat(2, 1fr); }
   .benefits-grid { grid-template-columns: repeat(2, 1fr); }
   .gallery-grid { grid-template-columns: repeat(3, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -1068,6 +1106,7 @@ body.nav-open { overflow: hidden; }
 
   .services-grid { grid-template-columns: 1fr; }
   .programs-grid { grid-template-columns: 1fr; }
+  .certificates-grid { grid-template-columns: 1fr 1fr; }
   .benefits-grid { grid-template-columns: 1fr 1fr; }
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr; }
@@ -1076,6 +1115,7 @@ body.nav-open { overflow: hidden; }
 
 @media (max-width: 480px) {
   .benefits-grid { grid-template-columns: 1fr; }
+  .certificates-grid { grid-template-columns: 1fr; }
   .hero__actions .btn { flex: 1 1 100%; }
 }
 
