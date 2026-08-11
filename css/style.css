@@ -669,7 +669,7 @@ body.nav-open { overflow: hidden; }
   font-size: 0.86rem;
   color: var(--color-text-muted);
 }
-.program-card__price strong { font-family: var(--font-heading); font-size: 1.3rem; color: var(--color-text); }
+.program-card__price strong { font-family: var(--font-heading); font-size: 1.3rem; color: var(--color-text); white-space: nowrap; }
 
 /* ==========================================================================
    Gift certificates
