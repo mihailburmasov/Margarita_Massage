@@ -1,16 +1,31 @@
-// Mobile nav toggle
+// Nav panel (right-side slide-in menu, all viewport widths)
 const navToggle = document.getElementById("navToggle");
-const mobileNav = document.getElementById("mobileNav");
-if (navToggle && mobileNav) {
+const navPanel = document.getElementById("navPanel");
+const navOverlay = document.getElementById("navOverlay");
+const navClose = document.getElementById("navClose");
+
+if (navToggle && navPanel && navOverlay) {
+  const openNav = () => {
+    navPanel.classList.add("is-open");
+    navOverlay.classList.add("is-open");
+    navToggle.setAttribute("aria-expanded", "true");
+    document.body.classList.add("nav-open");
+  };
+  const closeNav = () => {
+    navPanel.classList.remove("is-open");
+    navOverlay.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("nav-open");
+  };
+
   navToggle.addEventListener("click", () => {
-    const isOpen = mobileNav.classList.toggle("is-open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
+    navPanel.classList.contains("is-open") ? closeNav() : openNav();
   });
-  mobileNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileNav.classList.remove("is-open");
-      navToggle.setAttribute("aria-expanded", "false");
-    });
+  navClose && navClose.addEventListener("click", closeNav);
+  navOverlay.addEventListener("click", closeNav);
+  navPanel.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNav));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeNav();
   });
 }
 
