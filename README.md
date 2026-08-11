@@ -13,7 +13,7 @@ npx serve .
 - `css/style.css` — стили
 - `js/company.js` — единый источник контактных данных (телефон, адрес, Instagram)
 - `js/main.js` — интерактивность (меню, форма записи, cookie-баннер)
-- `images/` — фото из Instagram-профиля [@massazh_dlya_vas15](https://www.instagram.com/massazh_dlya_vas15/)
+- `images/` — фотографии Pexels (свободные для коммерческого использования, без указания авторства)
 
 ## Деплой
 

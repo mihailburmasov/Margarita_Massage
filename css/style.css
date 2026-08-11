@@ -206,6 +206,7 @@ section { padding: var(--space-7) 0; }
 }
 
 .site-header__inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -254,6 +255,8 @@ section { padding: var(--space-7) 0; }
   transition: border-color 200ms var(--ease), color 200ms var(--ease);
 }
 .nav__links a:hover { border-color: var(--color-accent); }
+
+.nav__links--mobile { display: none; }
 
 .header-actions {
   display: flex;
@@ -1045,7 +1048,6 @@ section { padding: var(--space-7) 0; }
 @media (max-width: 760px) {
   .nav__links, .header-phone { display: none; }
   .nav-toggle { display: flex; }
-  .nav { position: relative; }
 
   .nav__links--mobile {
     display: none;
